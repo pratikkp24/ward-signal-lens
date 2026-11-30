@@ -23,3 +23,14 @@ test("closed categories and keyword cross-check", () => {
   assert.equal(isCategory("traffic"), true);
   assert.equal(isCategory("roads"), false);
 });
+
+test("ordinary words starting with h are not redacted", () => {
+  const r = redact("Huge pothole near the house on 5th Main, it hurts.");
+  assert.equal(r.text, "Huge pothole near the house on 5th Main, it hurts.");
+});
+test("house numbers are still redacted", () => {
+  assert.match(redact("Flat 4B and house no. 12 and H.No 27/3").text, /\[house\] and \[house\] and \[house\]/);
+});
+test("the final gate ignores placeholder tags", () => {
+  assert.equal(looksPersonal("[house] pothole, my name is [name], call [phone]"), false);
+});
