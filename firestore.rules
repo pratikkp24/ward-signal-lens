@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Reports are create-only from the app (App Check enforced in the console).
+    // Only redacted fields are accepted; no reads or edits from clients.
+    match /reports/{id} {
+      allow read, update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(['category','city','ward','summary','redacted_text','complaint_local','complaint_en','sources','created_at'])
+        && request.resource.data.category in ['traffic','water','power','waste','other']
+        && request.resource.data.redacted_text is string && request.resource.data.redacted_text.size() < 4000;
+    }
+  }
+}
