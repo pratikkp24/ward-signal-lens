@@ -3,7 +3,7 @@ import { firebaseApp } from "./firebase";
 import { CATEGORY_IDS, isCategory, type CategoryId } from "./domain";
 import { redact, looksPersonal } from "./redact";
 
-const CLOUD_MODEL = "gemini-2.5-flash";
+const CLOUD_MODEL = "gemini-3.5-flash-lite";
 
 /** JSON schema for triage. `category` is an enum of Ward Signal's closed list, so the model cannot invent one. */
 const TRIAGE_JSON = {
